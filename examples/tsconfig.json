@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "ESNext",
+    "moduleResolution": "node",
+    "lib": ["ES2020", "DOM"],
+    "jsx": "react-jsx",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "outDir": "./dist",
+    "rootDir": "..",
+    "declaration": false,
+    "allowSyntheticDefaultImports": true
+  },
+  "include": [
+    ".",
+    "../src"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist"
+  ]
+}

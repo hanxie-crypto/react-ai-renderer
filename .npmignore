@@ -1,0 +1,61 @@
+# Build artifacts
+*.tsbuildinfo
+
+# Configuration files
+.babelrc
+.rollup.cache/
+.qoder/
+
+# Examples folder (not needed in the published package)
+examples/
+
+# Test files
+test-mermaid.js
+test-example.cjs
+
+# Documentation files that should not be included in the package
+CONTRIBUTING.md
+CHANGELOG.md
+TODO.md
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Build configuration files
+rollup.config.js
+rollup.example.config.js
+tsconfig.json
+
+# Example configuration files
+examples/tsconfig.json
+
+# HTML files
+*.html
+index.html
+
+# Temporary files
+tmp/
+temp/
+
+# Debug files
+debug/
+debug.log*
+
+# Git files
+.git/
+.gitignore
+
+# Node modules (should not be published)
+node_modules/
+
+# Package lock files
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# NPM debug files
+npm-debug.log*
