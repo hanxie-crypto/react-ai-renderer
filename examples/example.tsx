@@ -4,8 +4,8 @@ import { ComponentHandler } from '../src/types';
 import * as FormComponents from './components/FormComponents';
 import * as TableComponents from './components/TableComponents';
 import * as CardComponents from './components/CardComponents';
-import * as FunQThinkComponents from './components/FunQThinkComponents';
-import * as FunQDebugComponents from './components/FunQDebugComponents';
+import * as ThinkComponents from './components/ThinkComponents';
+import * as DebugComponents from './components/DebugComponents';
 import * as PlanComponents from './components/PlanComponents';
 import * as TodoComponents from './components/TodoComponents';
 // 基础 Markdown 内容示例
@@ -46,6 +46,127 @@ function travelPlan() {
 ## 文本样式
 
 支持 **粗体**、*斜体* 和 ~~删除线~~ 文本。
+`;
+
+// GitHub 样式示例内容
+const githubStyleContent = `
+# GitHub 样式示例
+
+这是一个展示 GitHub Markdown 样式的示例页面，包含了各种常见的 Markdown 元素。
+
+## 标题层级
+
+### 三级标题
+#### 四级标题
+##### 五级标题
+###### 六级标题
+
+## 文本格式
+
+这是**粗体文本**，这是*斜体文本*，这是~~删除线文本~~。
+
+这是\`行内代码\`示例。
+
+## 列表
+
+### 无序列表
+- 项目 1
+- 项目 2
+  - 嵌套项目 2.1
+  - 嵌套项目 2.2
+- 项目 3
+
+### 有序列表
+1. 第一项
+2. 第二项
+3. 第三项
+   1. 嵌套第一项
+   2. 嵌套第二项
+
+### 任务列表
+- [x] 已完成的任务
+- [ ] 未完成的任务
+- [x] 另一个已完成的任务
+
+## 引用
+
+> 这是一个引用块。
+> 
+> 可以包含多行内容。
+> 
+> > 这是嵌套引用
+
+## 代码块
+
+\`\`\`javascript
+// JavaScript 代码示例
+function greet(name) {
+  return \`Hello, \${name}!\`;
+}
+
+console.log(greet('World'));
+\`\`\`
+
+\`\`\`python
+# Python 代码示例
+def greet(name):
+    return f"Hello, {name}!"
+
+print(greet("World"))
+\`\`\`
+
+\`\`\`typescript
+// TypeScript 代码示例
+interface User {
+  name: string;
+  age: number;
+}
+
+const user: User = {
+  name: "John",
+  age: 30
+};
+\`\`\`
+
+## 表格
+
+| 功能 | 状态 | 优先级 |
+|------|------|--------|
+| 用户登录 | ✅ 完成 | 高 |
+| 数据展示 | 🚧 进行中 | 中 |
+| 报表导出 | ⏳ 待开始 | 低 |
+
+## 链接和图片
+
+访问 [GitHub](https://github.com) 了解更多。
+
+这是一个图片示例：![示例图片](https://via.placeholder.com/400x200?text=示例图片)
+
+## 分隔线
+
+---
+
+## 强调
+
+**重要提示**：这是非常重要的内容！
+
+*注意*：这是需要注意的内容。
+
+## 数学公式（如果支持）
+
+行内公式：$E = mc^2$
+
+块级公式：
+
+$$
+\\sum_{i=1}^{n} i = \\frac{n(n+1)}{2}
+$$
+
+## 脚注
+
+这是一个带脚注的文本[^1]。
+
+[^1]: 这是脚注的内容。
 `;
 
 // AI 推理过程示例
@@ -296,11 +417,11 @@ const customComponents = {
   CardContent: CardComponents.CardContent,
   CardActions: CardComponents.CardActions,
 
-  // FunQThink 相关组件
-  FunQThink: FunQThinkComponents.FunQThink,
+  // Think 相关组件
+  Think: ThinkComponents.Think,
 
-  // FunQDebug 相关组件
-  FunQDebug: FunQDebugComponents.FunQDebug,
+  // Debug 相关组件
+  Debug: DebugComponents.Debug,
 
   // Plan 相关组件
   PlanList: PlanComponents.PlanList,
@@ -310,20 +431,165 @@ const customComponents = {
 
 };
 
+// 自定义加载组件示例
+const CustomChartPlaceholder: React.FC<{ componentName?: string }> = ({ componentName = 'Chart' }) => {
+  return (
+    <div style={{
+      border: '2px dashed #3b82f6',
+      borderRadius: '12px',
+      padding: '24px',
+      backgroundColor: '#eff6ff',
+      textAlign: 'center',
+      minHeight: '120px',
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: '12px'
+    }}>
+      <div style={{
+        width: '48px',
+        height: '48px',
+        border: '3px solid #3b82f6',
+        borderTopColor: 'transparent',
+        borderRadius: '50%',
+        animation: 'spin 1s linear infinite'
+      }} />
+      <div style={{ color: '#1e40af', fontWeight: '500' }}>
+        正在加载 {componentName} 图表数据...
+      </div>
+      <div style={{ color: '#60a5fa', fontSize: '12px' }}>
+        请稍候，数据正在准备中
+      </div>
+      <style>{`
+        @keyframes spin {
+          to { transform: rotate(360deg); }
+        }
+      `}</style>
+    </div>
+  );
+};
+
+// 流式渲染示例内容（模拟组件未完成时的状态）
+const streamingContent = `
+我来为你生成一个散点图的示例。散点图适合展示两个变量之间的关系，我会创建一些模拟数据来演示。
+
+<ScatterChart data={[ { hoursStudied: 2, examScore: 65, studentCount: 15 } ]} />
+`;
+
+// 完整的组件内容（用于对比）
+const completeContent = `
+我来为你生成一个散点图的示例。散点图适合展示两个变量之间的关系，我会创建一些模拟数据来演示。
+
+<ScatterChart 
+  data={[
+    { hoursStudied: 2, examScore: 65, studentCount: 15 },
+    { hoursStudied: 4, examScore: 72, studentCount: 23 },
+    { hoursStudied: 6, examScore: 85, studentCount: 18 }
+  ]} 
+  series={[
+    { name: '学生成绩分布', fill: '#3b82f6', zAxisKey: 'studentCount' }
+  ]}
+  xAxisKey="hoursStudied"
+  yAxisKey="examScore"
+  height={400}
+  showGrid={true}
+  showLegend={true}
+  xAxisLabel="学习时间（小时）"
+  yAxisLabel="考试成绩"
+/>
+`;
+
 const allComponentHandlers: ComponentHandler[] = [
-
-
+  {
+    name: 'TodoList',
+    component: TodoComponents.TodoList,
+    selfClosing: false,
+    onRender: (item, scope) => {
+      // 当TodoList渲染时，设置一个全局状态来打开右侧区域
+      if (scope && scope.setShowTodoDetail) {
+        scope.setShowTodoDetail(true);
+        // 设置TodoList的信息到右侧区域
+        if (item.props) {
+          scope.setSelectedTodoList({
+            title: item.props.title,
+            id: item.props.id,
+            content: item.children
+          });
+        }
+      }
+    }
+  },
+  // 自定义加载内容示例 - 方式1: 使用自定义 React 组件
+  {
+    name: 'ScatterChart',
+    component: TodoComponents.TodoList, // 这里只是示例，实际应该是 ScatterChart 组件
+    selfClosing: true,
+    loader: CustomChartPlaceholder
+  },
+  // 自定义加载内容示例 - 方式2: 使用函数形式
+  {
+    name: 'LineChart',
+    component: TodoComponents.TodoList, // 这里只是示例，实际应该是 LineChart 组件
+    selfClosing: true,
+    loader: (componentName: string) => (
+      <div style={{
+        padding: '20px',
+        background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+        borderRadius: '8px',
+        color: 'white',
+        textAlign: 'center',
+        minHeight: '100px',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        flexDirection: 'column',
+        gap: '10px'
+      }}>
+        <div style={{ fontSize: '24px' }}>📊</div>
+        <div style={{ fontWeight: '500' }}>正在加载 {componentName}</div>
+        <div style={{ fontSize: '12px', opacity: 0.9 }}>数据准备中，请稍候...</div>
+      </div>
+    )
+  },
+  // 自定义加载内容示例 - 方式3: 使用字符串
+  {
+    name: 'BarChart',
+    component: TodoComponents.TodoList, // 这里只是示例，实际应该是 BarChart 组件
+    selfClosing: true,
+    loader: '📊 正在加载柱状图数据，请稍候...'
+  },
+  // 自定义加载内容示例 - 方式4: 使用 React 元素
+  {
+    name: 'PieChart',
+    component: TodoComponents.TodoList, // 这里只是示例，实际应该是 PieChart 组件
+    selfClosing: true,
+    loader: (
+      <div style={{
+        border: '1px solid #e5e7eb',
+        borderRadius: '8px',
+        padding: '16px',
+        backgroundColor: '#f9fafb',
+        textAlign: 'center'
+      }}>
+        <div style={{ marginBottom: '8px' }}>⏳</div>
+        <div style={{ color: '#6b7280', fontSize: '14px' }}>
+          饼图数据加载中...
+        </div>
+      </div>
+    )
+  }
 ]
 
-// FunQThink 示例内容
-const funQThinkContent = `
-<FunQThink title="获取函数详情">杭州地域下名为 \`ohyee-test\` 的函数配置了以下环境变量：
+// Think 示例内容
+const thinkContent = `
+<Think title="获取函数详情">杭州地域下名为 \`ohyee-test\` 的函数配置了以下环境变量：
 
 - \`LD_LIBRARY_PATH\`: \`/code:/code/lib:/usr/lib:/opt/lib:/usr/local/lib\`
 - \`PATH\`: \`/var/fc/lang/python3.10/bin:/usr/local/bin/apache-maven/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/local/ruby/bin:/opt/bin:/code:/code/bin\`
 - \`PYTHONPATH\`: \`/opt/python:/code\`
 
-这些环境变量主要用于指定动态链接库路径、系统路径以及 Python 模块搜索路径，确保函数运行时能够正确加载所需的库和模块。如果您需要进一步调整或添加环境变量，请告诉我。</FunQThink>杭州地域下名为 \`ohyee-test\` 的函数配置了以下环境变量：
+这些环境变量主要用于指定动态链接库路径、系统路径以及 Python 模块搜索路径，确保函数运行时能够正确加载所需的库和模块。如果您需要进一步调整或添加环境变量，请告诉我。</Think>杭州地域下名为 \`ohyee-test\` 的函数配置了以下环境变量：
 
 - \`LD_LIBRARY_PATH\`: \`/code:/code/lib:/usr/lib:/opt/lib:/usr/local/lib\`
 - \`PATH\`: \`/var/fc/lang/python3.10/bin:/usr/local/bin/apache-maven/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/local/ruby/bin:/opt/bin:/code:/code/bin\`
@@ -332,12 +598,12 @@ const funQThinkContent = `
 这些环境变量主要用于指定动态链接库路径、系统路径以及 Python 模块搜索路径，确保函数运行时能够正确加载所需的库和模块。如果您需要进一步调整或添加环境变量，请告诉我。
 `;
 
-// FunQDebug 示例内容
-const funQDebugContent = `
-<FunQDebug type='答疑任务' />
-<FunQDebug type='答疑任务' staging='理解用户问题'>用户想了解函数计算支持的运行时（runtime）有哪些。</FunQDebug>
-<FunQDebug type='答疑任务' staging='规划解决方案'>根据已有的文档信息，可以直接提供函数计算支持的运行时列表。</FunQDebug>
-<FunQDebug type='答疑任务' staging='按照规划实施'></FunQDebug>
+// Debug 示例内容
+const debugContent = `
+<Debug type='答疑任务' />
+<Debug type='答疑任务' staging='理解用户问题'>用户想了解函数计算支持的运行时（runtime）有哪些。</Debug>
+<Debug type='答疑任务' staging='规划解决方案'>根据已有的文档信息，可以直接提供函数计算支持的运行时列表。</Debug>
+<Debug type='答疑任务' staging='按照规划实施'></Debug>
 根据阿里云函数计算的官方文档，函数计算支持以下运行时环境：
 - Node.js: 包括多个版本如 nodejs8, nodejs10, nodejs12, nodejs14, nodejs16, nodejs18, nodejs20。
 - Python: 支持 python3, python3.9, python3.10 等版本。
@@ -348,10 +614,10 @@ const funQDebugContent = `
 - 自定义运行时: 可以使用 custom 和 custom.debian10。
 - 自定义容器: 使用 custom-container。
 更多信息可以参考[函数计算-操作指南（函数）-代码开发-代码开发概述](https://help.aliyun.com/zh/functioncompute/fc-3-0/user-guide/code-development-overview)。
-<FunQDebug type='答疑任务' staging='总结结果' />
+<Debug type='答疑任务' staging='总结结果' />
 以上是函数计算当前支持的所有运行时环境。如果您需要更详细的说明或特定版本的信息，请查阅相关文档。
-<FunQDebug type='答疑任务' staging='进一步思考'>如果用户有特定语言或框架的需求，可以进一步探讨如何在函数计算中实现。</FunQDebug>
-<FunQThink>如果用户有特定语言或框架的需求，可以进一步探讨如何在函数计算中实现。</FunQThink>
+<Debug type='答疑任务' staging='进一步思考'>如果用户有特定语言或框架的需求，可以进一步探讨如何在函数计算中实现。</Debug>
+<Think>如果用户有特定语言或框架的需求，可以进一步探讨如何在函数计算中实现。</Think>
 `;
 
 // 创建应用组件
@@ -363,6 +629,44 @@ const App = () => {
 
       <h2>基础 Markdown 渲染</h2>
       <ReactAIRenderer>{basicContent}</ReactAIRenderer>
+
+      <h2>GitHub 样式示例</h2>
+      <div style={{ marginBottom: '30px' }}>
+        <div style={{ marginBottom: '20px', padding: '15px', backgroundColor: '#f3f4f6', borderRadius: '8px' }}>
+          <h3>说明</h3>
+          <p>通过 <code>useGithubStyles</code> 属性可以启用 GitHub 风格的 Markdown 样式，让渲染的内容更接近 GitHub 的显示效果。</p>
+        </div>
+
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', marginBottom: '20px' }}>
+          <div style={{ padding: '15px', border: '1px solid #e5e7eb', borderRadius: '8px' }}>
+            <h3 style={{ marginTop: 0, color: '#6b7280', fontSize: '14px', fontWeight: 'normal' }}>
+              未启用 GitHub 样式 (useGithubStyles=false)
+            </h3>
+            <ReactAIRenderer useGithubStyles={false}>
+              {githubStyleContent}
+            </ReactAIRenderer>
+          </div>
+          
+          <div style={{ padding: '15px', border: '1px solid #e5e7eb', borderRadius: '8px', backgroundColor: '#f9fafb' }}>
+            <h3 style={{ marginTop: 0, color: '#059669', fontSize: '14px', fontWeight: 'normal' }}>
+              ✅ 启用 GitHub 样式 (useGithubStyles=true)
+            </h3>
+            <ReactAIRenderer useGithubStyles={true}>
+              {githubStyleContent}
+            </ReactAIRenderer>
+          </div>
+        </div>
+
+        <div style={{ padding: '15px', border: '1px solid #3b82f6', borderRadius: '8px', backgroundColor: '#eff6ff' }}>
+          <h3 style={{ marginTop: 0, color: '#1e40af' }}>完整 GitHub 样式示例</h3>
+          <p style={{ color: '#6b7280', fontSize: '14px', marginBottom: '15px' }}>
+            以下内容展示了完整的 GitHub Markdown 样式效果：
+          </p>
+          <ReactAIRenderer useGithubStyles={true}>
+            {githubStyleContent}
+          </ReactAIRenderer>
+        </div>
+      </div>
 
       <h2>AI 推理过程展示</h2>
       <ReactAIRenderer>{aiReasoningContent}</ReactAIRenderer>
@@ -377,10 +681,10 @@ const App = () => {
       <ReactAIRenderer components={customComponents} >{cardContent}</ReactAIRenderer>
 
       <h2>自定义-Think 组件示例</h2>
-      <ReactAIRenderer components={customComponents} >{funQThinkContent}</ReactAIRenderer>
+      <ReactAIRenderer components={customComponents} >{thinkContent}</ReactAIRenderer>
 
       <h2>自定义-Debug 组件示例</h2>
-      <ReactAIRenderer components={customComponents} componentHandlers={allComponentHandlers}>{funQDebugContent}</ReactAIRenderer>
+      <ReactAIRenderer components={customComponents} componentHandlers={allComponentHandlers}>{debugContent}</ReactAIRenderer>
 
       <h2>图表组件示例</h2>
       <ChartExamplesSection />
@@ -389,6 +693,89 @@ const App = () => {
       <div style={{ display: 'flex' }}>
         <div style={{ flex: 1 }}>
           <ReactAIRenderer components={customComponents} componentHandlers={allComponentHandlers}>{todoActionContent}</ReactAIRenderer>
+        </div>
+      </div>
+
+      <h2>自定义占位组件示例</h2>
+      <div style={{ marginBottom: '20px', padding: '15px', backgroundColor: '#f3f4f6', borderRadius: '8px' }}>
+        <h3>说明</h3>
+        <p>在流式渲染过程中，当组件属性还未完全解析完成时：</p>
+        <ul>
+          <li><strong>如果设置了 loader</strong>：会显示自定义加载组件</li>
+          <li><strong>如果没有设置 loader</strong>：保持空白，直到组件完整输出（适合快速完成的简单组件）</li>
+        </ul>
+        <p style={{ marginTop: '10px' }}>以下是不同的加载组件使用方式：</p>
+        <ul>
+          <li><strong>方式1（自定义组件）</strong>：使用自定义 React 组件作为加载内容</li>
+          <li><strong>方式2（函数形式）</strong>：使用函数动态生成加载内容</li>
+          <li><strong>方式3（字符串）</strong>：使用简单的字符串作为加载内容</li>
+          <li><strong>方式4（React 元素）</strong>：直接使用 React 元素作为加载内容</li>
+        </ul>
+      </div>
+
+      <h3>流式渲染示例（组件未完成时显示加载）</h3>
+      <div style={{ marginBottom: '30px', padding: '15px', border: '1px solid #e5e7eb', borderRadius: '8px' }}>
+        <p style={{ color: '#6b7280', fontSize: '14px', marginBottom: '15px' }}>
+          以下内容模拟流式渲染过程中组件属性还未完全解析的情况：
+        </p>
+        <ReactAIRenderer 
+          components={customComponents} 
+          componentHandlers={allComponentHandlers}
+        >
+          {streamingContent}
+        </ReactAIRenderer>
+      </div>
+
+      <h3>完整组件渲染示例（对比）</h3>
+      <div style={{ marginBottom: '30px', padding: '15px', border: '1px solid #e5e7eb', borderRadius: '8px' }}>
+        <p style={{ color: '#6b7280', fontSize: '14px', marginBottom: '15px' }}>
+          当组件属性完全解析后，会正常渲染实际组件：
+        </p>
+        <ReactAIRenderer 
+          components={customComponents} 
+          componentHandlers={allComponentHandlers}
+        >
+          {completeContent}
+        </ReactAIRenderer>
+      </div>
+
+      <h3>不同占位组件样式展示</h3>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', marginBottom: '30px' }}>
+        <div style={{ padding: '15px', border: '1px solid #e5e7eb', borderRadius: '8px' }}>
+          <h4 style={{ marginTop: 0 }}>方式1: 自定义组件</h4>
+          <ReactAIRenderer 
+            components={customComponents} 
+            componentHandlers={allComponentHandlers}
+          >
+            {'<ScatterChart />'}
+          </ReactAIRenderer>
+        </div>
+        <div style={{ padding: '15px', border: '1px solid #e5e7eb', borderRadius: '8px' }}>
+          <h4 style={{ marginTop: 0 }}>方式2: 函数形式</h4>
+          <ReactAIRenderer 
+            components={customComponents} 
+            componentHandlers={allComponentHandlers}
+          >
+            {'<LineChart />'}
+          </ReactAIRenderer>
+        </div>
+        <div style={{ padding: '15px', border: '1px solid #e5e7eb', borderRadius: '8px' }}>
+          <h4 style={{ marginTop: 0 }}>方式3: 字符串</h4>
+          <ReactAIRenderer 
+            components={customComponents} 
+            componentHandlers={allComponentHandlers}
+          >
+            {'<BarChart />'}
+          </ReactAIRenderer>
+        </div>
+        <div style={{ padding: '15px', border: '1px solid #e5e7eb', borderRadius: '8px' }}>
+          <h4 style={{ marginTop: 0 }}>方式4: React 元素</h4>
+          <ReactAIRenderer 
+            components={customComponents} 
+            componentHandlers={allComponentHandlers}
+          >
+            {'<PieChart />'}
+          </ReactAIRenderer>
         </div>
       </div>
     </div>

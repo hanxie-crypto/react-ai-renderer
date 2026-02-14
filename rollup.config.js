@@ -4,9 +4,10 @@ import typescript from '@rollup/plugin-typescript';
 import dts from 'rollup-plugin-dts';
 import { babel } from '@rollup/plugin-babel';
 import json from '@rollup/plugin-json';
+import inject from '@rollup/plugin-inject';
 import pkg from './package.json' with { type: 'json' };
 
-// 更精确的外部依赖配置
+
 const externalDependencies = [
   '@mdx-js/mdx',
   'remark-math',
@@ -15,16 +16,18 @@ const externalDependencies = [
   'remark-gfm',
   'rehype-katex',
   'rehype-highlight',
-  // 将 react 和 react-dom 作为外部依赖
   'react',
   'react-dom',
-  // 将 mermaid 相关依赖作为外部依赖，大幅减少打包体积
+  'react/jsx-runtime',
   'mermaid',
   /^mermaid\/.+/,
-  // 将 katex 相关依赖也作为外部依赖
   'katex',
   /^katex\/.+/
 ];
+
+// 判断是否为开发模式
+// 从命令行参数获取 NODE_ENV，如果没有设置则默认为开发模式
+const isDev = process.env.NODE_ENV !== 'production';
 
 export default [
   // 构建 JavaScript 包
@@ -34,14 +37,14 @@ export default [
       { 
         file: 'dist/index.cjs',
         format: 'cjs', 
-        sourcemap: process.env.NODE_ENV !== 'production',
+        sourcemap: isDev,
         exports: 'named',
         inlineDynamicImports: true
       },
       { 
         file: 'dist/index.js', 
         format: 'es', 
-        sourcemap: process.env.NODE_ENV !== 'production',
+        sourcemap: isDev,
         exports: 'named',
         inlineDynamicImports: true
       },
@@ -56,10 +59,17 @@ export default [
         // 确保 React 正确处理
         include: 'node_modules/**'
       }),
+      inject({
+        process: 'process/browser',
+        preventAssignment: true,
+        include: ['node_modules/**/*.js', 'node_modules/**/*.mjs']
+      }),
       json(), // 添加 JSON 插件
       typescript({ 
         tsconfig: './tsconfig.json',
-        sourceMap: process.env.NODE_ENV !== 'production'
+        sourceMap: isDev,
+        // 开发模式下生成声明文件以便调试
+        declaration: false, // 让 dts 插件单独处理类型定义
       }),
       babel({
         babelHelpers: 'bundled',
@@ -87,8 +97,9 @@ export default [
     input: 'src/index.ts',
     output: [{ file: pkg.types, format: 'es' }],
     plugins: [dts({
+      respectExternal: true,
       compilerOptions: {
-        incremental: false
+        skipLibCheck: true
       }
     })],
     external: id => {

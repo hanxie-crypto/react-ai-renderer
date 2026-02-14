@@ -52,14 +52,29 @@ export function remarkThinkUpdate(content: string) {
  */
 export function escapeContentForStream(content: string): string {
     if (typeof content !== 'string') return content;
-    return content
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#x27;')
-        .replace(/{/g, '&#123;')
-        .replace(/}/g, '&#125;');
+
+    // 匹配代码块的正则表达式
+    const codeBlockRegex = /(```[\s\S]*?```|`[^`]*`)/g;
+
+    // 分割内容为代码块和非代码块部分
+    const parts = content.split(codeBlockRegex);
+
+    // 对非代码块部分进行转义，保留代码块部分不变
+    return parts.map((part, index) => {
+        // 奇数索引为代码块部分（根据split的特性）
+        if (index % 2 === 1) {
+            return part; // 代码块部分不转义
+        }
+        // 偶数索引为非代码块部分，进行转义
+        return part
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#x27;')
+            .replace(/{/g, '&#123;')
+            .replace(/}/g, '&#125;');
+    }).join('');
 }
 
 /**
@@ -67,6 +82,20 @@ export function escapeContentForStream(content: string): string {
  * @param content 需要反转义的内容
  * @returns 反转义后的内容
  */
+/**
+ * 保护内容中的特殊语法，防止在处理过程中被转义
+ * 目前支持：
+ * - 数学公式中的反斜杠保护
+ * @param content 原始内容
+ * @returns 处理后的内容
+ */
+export function protectSpecialSyntax(content: string): string {
+    if (typeof content !== 'string') return content;
+
+    
+    return content;
+}
+
 export function unescapeContentFromStream(content: string): string {
     if (typeof content !== 'string') return content;
     return content

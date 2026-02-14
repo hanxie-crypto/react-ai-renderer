@@ -13,7 +13,7 @@ export const Think: React.FC<ThinkProps> = ({ content, children }) => {
     }
 
     return (
-        <div className="funq-think border rounded-lg p-3 mb-3 bg-blue-50 border-blue-200">
+        <div className="border rounded-lg p-3 mb-3 bg-blue-50 border-blue-200">
             <div
                 className="flex items-center justify-between cursor-pointer"
                 onClick={() => setIsExpanded(!isExpanded)}

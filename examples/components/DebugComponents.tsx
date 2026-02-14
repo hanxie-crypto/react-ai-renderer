@@ -1,12 +1,12 @@
 import React from 'react';
 
-export interface FunQDebugProps {
+export interface DebugProps {
   type: string;
   staging?: string;
   children?: React.ReactNode;
 }
 
-export const FunQDebug: React.FC<FunQDebugProps> = ({ type, staging, children }) => {
+export const Debug: React.FC<DebugProps> = ({ type, staging, children }) => {
   return (
     <div style={{
       border: '1px solid #e0e0e0',

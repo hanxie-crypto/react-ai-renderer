@@ -5,7 +5,8 @@ import { ComponentHandler } from '../src/types';
 import * as FormComponents from './components/FormComponents';
 import * as TableComponents from './components/TableComponents';
 import * as CardComponents from './components/CardComponents';
-import * as FunQDebugComponents from './components/FunQDebugComponents';
+import * as ThinkComponents from './components/ThinkComponents';
+import * as DebugComponents from './components/DebugComponents';
 import * as PlanComponents from './components/PlanComponents';
 import * as TodoComponents from './components/TodoComponents';
 
@@ -61,65 +62,9 @@ const useStreamingSimulation = (content: string, speed: number = 100) => {
 
 // 统一的流式内容，整合所有功能
 const unifiedStreamingContent = `
-# AI 助手分析报告
+🌐 Server returned an HTML error page. BASE_URL configuration may be incorrect or service unavailable.
 
-## 基础 Markdown 示例
-
-这是一个包含各种 Markdown 元素的示例：
-
-1. 有序列表项一
-2. 有序列表项二
-3. 有序列表项三
-
-### 代码块示例
-
-\`\`\`javascript
-function helloWorld() {
-  console.log('Hello, World!');
-  return true;
-}
-\`\`\`
-
-### 表格示例
-
-| 产品名称 | 价格 | 状态 |
-|---------|------|------|
-| 产品A   | ¥100 | 在售 |
-| 产品B   | ¥200 | 缺货 |
-
-## 自定义组件示例
-
-<Card>
-  <CardTitle>用户信息卡片</CardTitle>
-  <CardContent>
-    <p>用户名: 张三</p>
-    <p>邮箱: zhangsan@example.com</p>
-  </CardContent>
-</Card>
-
-<FunQDebug type='分析任务' />
-<FunQDebug type='分析任务' staging='数据收集'>正在收集用户数据...</FunQDebug>
-<FunQDebug type='分析任务' staging='数据分析'>分析发现用户偏好技术类内容</FunQDebug>
-<FunQDebug type='分析任务' staging='生成建议'></FunQDebug>
-建议为用户推荐更多技术类文章和教程。
-<FunQDebug type='分析任务' staging='完成' />
-
-## Todo List 示例
-
-<TodoList title="项目开发计划" id="project_plan_001">
-  <TodoItem title="需求分析" id="task1" status="done">
-    已完成需求文档编写和评审，确定了核心功能模块。
-  </TodoItem>
-  <TodoItem title="技术选型" id="task2" status="in-progress">
-    正在评估不同技术方案的优劣，包括React、Vue和Angular框架的对比分析...
-  </TodoItem>
-  <TodoItem title="原型设计" id="task3" status="todo">
-    待处理，需要根据需求文档设计用户界面原型。
-  </TodoItem>
-  <TodoItem title="开发实现" id="task4" status="todo">
-    待处理，按照技术选型结果进行具体功能开发。
-  </TodoItem>
-</TodoList>
+Original error: <!doctype html><html lang="en"><head><title>Example Domain</title><meta name="viewport" content="width=device-width, initial-scale=1"><style>body{background:#eee;width:60vw;margin:15vh auto;font-family:system-ui,sans-serif}h1{font-size:1.5em}div{opacity:0.8}a:link,a:visited{color:#348}</style><body><div><h1>Example Domain</h1><p>This domain is for use in documentation examples without needing permission. Avoid use in operations.<p><a href="https://iana.org/domains/example">Learn more</a></div></body></html>
 `;
 
 // 自定义组件映射
@@ -144,8 +89,13 @@ const customComponents = {
   CardContent: CardComponents.CardContent,
   CardActions: CardComponents.CardActions,
 
-  // FunQDebug 相关组件
-  FunQDebug: FunQDebugComponents.FunQDebug,
+  // Debug 相关组件
+  Debug: DebugComponents.Debug,
+  FunQDebug: DebugComponents.Debug,
+
+  // Think 相关组件
+  Think: ThinkComponents.Think,
+  FunQThink: ThinkComponents.Think,
 
   // Plan 相关组件
   PlanList: PlanComponents.PlanList,
@@ -247,7 +197,7 @@ const StreamingSimulator = () => {
       <div style={{ display: 'flex', gap: '12px', marginTop: '12px', height: 'calc(100vh - 340px)' }}>
         {/* 左侧内容区域 */}
         <div style={{ flex: 1, height: '100%', overflow: 'auto', border: '1px solid #ccc', borderRadius: '5px' }}>
-          <div style={{ padding: '15px' }}>
+          <div className='markdown-body-container'>
             <ReactAIRenderer
               components={customComponents}
               componentHandlers={allComponentHandlers}
@@ -260,8 +210,8 @@ const StreamingSimulator = () => {
                     content: children
                   });
                 }
-                // 处理FunQDebug的渲染事件
-                if (componentName === 'FunQDebug') {
+                // 处理Debug的渲染事件
+                if (componentName === 'Debug') {
                   const message = props.staging ?
                     `${props.type} - ${props.staging}` :
                     props.type;

@@ -23,6 +23,11 @@ const CodeHighlight: React.FC<CodeHighlightProps> = ({
   const [showCopy, setShowCopy] = useState(false);
 
   const copyToClipboard = async (text: string) => {
+    // 检查是否在浏览器环境中
+    if (typeof document === 'undefined' || typeof navigator === 'undefined') {
+      return;
+    }
+    
     try {
       await navigator.clipboard.writeText(text);
       // 简单的复制成功提示

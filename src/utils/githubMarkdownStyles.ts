@@ -7,11 +7,13 @@ export const githubMarkdownStyles = `
   -webkit-text-size-adjust: 100%;
   margin: 0;
   color: #1f2328;
-  background-color: #ffffff;
+  background-color: var(--markdown-bg-color, transparent);
   font-family: -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji";
   font-size: 16px;
   line-height: 1.5;
   word-wrap: break-word;
+  /* 让样式更容易与外部容器融合 */
+  box-sizing: border-box;
 }
 
 .markdown-body .octicon {
