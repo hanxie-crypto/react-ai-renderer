@@ -35,7 +35,6 @@ function convertComponentsToHandlers(
         .filter(([name]) => !componentHandlers.some((handler: ComponentHandler) => handler.name === name))
         .map(([name, componentValue]) => {
             if (isEnhancedComponentConfig(componentValue)) {
-                // 增强模式：从配置对象中提取信息
                 const config = componentValue;
                 return {
                     component: config.value,
@@ -43,8 +42,9 @@ function convertComponentsToHandlers(
                     selfClosing: config.selfClosing !== undefined 
                         ? config.selfClosing 
                         : isSelfClosingComponent(config.value),
-                    onRenderFinished: config.onRenderFinished,
+                    onRenderStart: config.onRenderStart,
                     onRenderProcess: config.onRenderProcess,
+                    onRenderFinished: config.onRenderFinished,
                     loader: config.loader,
                     label: config.label
                 };
@@ -119,6 +119,7 @@ export default function ReactAIRenderer({
             if (resultContent) {
                 resultContent = fixMDXContent(resultContent);
                 parsedData = parser.parse('magic', resultContent);
+                console.log('parsedData', parsedData);
                 const parsedComponents = await Promise.all(
                     parsedData.map(item => parseComponentRecursively(allComponentHandlers, item, scope))
                 );

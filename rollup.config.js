@@ -5,6 +5,7 @@ import dts from 'rollup-plugin-dts';
 import { babel } from '@rollup/plugin-babel';
 import json from '@rollup/plugin-json';
 import inject from '@rollup/plugin-inject';
+import strip from '@rollup/plugin-strip';
 import pkg from './package.json' with { type: 'json' };
 
 
@@ -78,7 +79,11 @@ export default [
           ['@babel/preset-react', { runtime: 'automatic' }]
         ],
         exclude: 'node_modules/**'
-      })
+      }),
+      ...(!isDev ? [strip({
+        include: ['**/*.js', '**/*.ts', '**/*.jsx', '**/*.tsx'],
+        functions: ['console.log', 'console.info', 'console.debug', 'console.warn']
+      })] : [])
     ],
     external: id => {
       // 检查是否是外部依赖

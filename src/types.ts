@@ -17,6 +17,8 @@ export interface BaseComponentHandler {
 
 export interface ComponentHandler extends BaseComponentHandler {
     selfClosing: boolean;
+    /** 组件开始渲染时的钩子（组件进入渲染流程时立即调用） */
+    onRenderStart?: (item: ComponentData, scope: any) => void;
     /** 组件渲染过程中的钩子（当 isComplete 为 false 时调用） */
     onRenderProcess?: (item: ComponentData, scope: any) => void;
     /** 组件渲染完成后的钩子（当 isComplete 为 true 时调用） */
@@ -41,10 +43,12 @@ export interface EnhancedComponentConfig {
     loader?: React.ComponentType<any> | React.ReactElement | string | boolean | ((componentName: string) => React.ReactElement);
     /** 骨架图配置，用于在加载时显示骨架图。如果未提供且 loader 也未提供，将自动根据组件名称生成骨架图 */
     skeleton?: SkeletonConfig;
-    /** 组件渲染完成后的钩子 */
-    onRenderFinished?: (item: ComponentData, scope: any) => void;
+    /** 组件开始渲染时的钩子 */
+    onRenderStart?: (item: ComponentData, scope: any) => void;
     /** 组件渲染过程中的钩子 */
     onRenderProcess?: (item: ComponentData, scope: any) => void;
+    /** 组件渲染完成后的钩子 */
+    onRenderFinished?: (item: ComponentData, scope: any) => void;
     /** 是否自闭合 */
     selfClosing?: boolean;
 }

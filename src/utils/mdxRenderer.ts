@@ -71,6 +71,12 @@ function formatProps(props: any): string {
     return Object.entries(props)
         .map(([key, value]) => {
             if (typeof value === 'string') {
+                const trimmedValue = value.trim();
+                const isArrowFunction = trimmedValue.includes('=>');
+                const isRegularFunction = trimmedValue.startsWith('function');
+                if (isArrowFunction || isRegularFunction) {
+                    return `${key}={${value}}`;
+                }
                 return `${key}="${value}"`;
             }
             try {
@@ -149,6 +155,11 @@ export async function parseComponentRecursively(allComponentHandlers: ComponentH
     if (item.type === 'component') {
         const isComplete = item.isComplete === true;
         const componentHandler = allComponentHandlers.find(c => c.name === item.value);
+        
+        if (componentHandler?.onRenderStart) {
+            componentHandler.onRenderStart(item, scope);
+        }
+
         const props = { ...item.props };
         let propsString = formatProps(props);
         propsString += ` scope={props.scope}`;
@@ -178,16 +189,13 @@ export async function parseComponentRecursively(allComponentHandlers: ComponentH
         // 调用组件的渲染钩子
    
         if (isComplete) {
-            // 渲染完成后的钩子
             if (componentHandler?.onRenderFinished) {
                 componentHandler.onRenderFinished(item, scope);
             } 
         } else {
-            // 渲染过程中的钩子
             if (componentHandler?.onRenderProcess) {
                 componentHandler.onRenderProcess(item, scope);
             } else if (componentHandler?.onRender) {
-                // 向后兼容：如果存在旧的 onRender，也调用它
                 componentHandler.onRender(item, scope);
             }
         }
